@@ -1,0 +1,52 @@
+================================================================================
+                    CUSTOM ROBOTIC ARM ON BASE - CHANGELOG
+================================================================================
+Project: ROS2 Custom Robotic Arm on Mobile Base
+Repository: /home/maher/ROS2_mini_projects/custom_robotic_arm_on_base
+ROS2 Distribution: Humble
+================================================================================
+
+Format:
+  [DATE] - [SEVERITY] - [FILE] - [DESCRIPTION]
+  
+  Severity Levels:
+    - CRITICAL: Prevents simulation from running
+    - HIGH:     Major functionality issue
+    - MEDIUM:   Minor issue or optimization
+    - LOW:      Cosmetic or enhancement
+    - INFO:     General information or documentation
+
+================================================================================
+
+[2025-10-18] - INFO - CHANGELOG.txt - Changelog file created
+  - Initial changelog created to track all modifications
+  - No changes made to project files yet
+  - Project structure validated and ready for testing
+
+[2025-10-18] - CRITICAL - arm.xacro - Fixed unrealistic joint velocity limits
+  - Changed arm_base_forearm_joint velocity from 100 to 2.0 rad/s
+  - Changed forearm_hand_joint velocity from 100 to 2.0 rad/s
+  - Reason: velocity=100 rad/s (~5730°/s) causes violent unstable movements
+  - Impact: Arm will now move smoothly and realistically
+
+[2025-10-18] - HIGH - arm_gazebo.xacro - Increased plugin update rates
+  - Changed joint_state_publisher update_rate from 10 to 50 Hz
+  - Changed joint_pose_trajectory update_rate from 2 to 20 Hz
+  - Reason: Low rates cause jerky visualization and poor control response
+  - Impact: Smoother TF updates and trajectory execution
+
+[2025-10-18] - HIGH - standalone_arm.urdf.xacro - Added world link and joint
+  - Added world link for standalone Gazebo testing
+  - Added fixed joint connecting world to arm_base_link at z=0.5
+  - Reason: Standalone arm needs a root link for Gazebo simulation
+  - Impact: Standalone arm can now be spawned in Gazebo properly
+
+[2025-10-18] - MEDIUM - display_arm.launch.xml - Created standalone launch file
+  - New launch file for testing arm independently in RViz
+  - Uses standalone_arm.urdf.xacro instead of full robot
+  - Includes robot_state_publisher, joint_state_publisher_gui, and RViz
+  - Impact: Enables isolated arm testing before integration
+
+================================================================================
+                            END OF CHANGELOG
+================================================================================
